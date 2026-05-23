@@ -21,7 +21,8 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.deepakr27.escapeapp"
     },
     "platforms": [
       "ios",
@@ -31,6 +32,11 @@
     "web": {
       "favicon": "./assets/favicon.png",
       "bundler": "metro"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "1a937c01-a6fb-4c23-ae5f-ce8a3a4a65c1"
+      }
     }
   }
 }
