@@ -34,7 +34,7 @@ const seedDB = async () => {
     console.log('Connected to MongoDB for seeding...');
 
     // Clear existing users
-    await User.deleteMany({ email: { $in: ['traveler@escape.com', 'michael@guide.com', 'system@admin.com'] } });
+    await User.deleteMany({ email: { $in: ['traveler@escape.com', 'guide@escape.com', 'system@admin.com'] } });
 
     // Create demo users
     for (const user of users) {

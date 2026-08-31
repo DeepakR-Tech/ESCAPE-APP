@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView, Modal, TextInput } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, ScrollView, Modal, TextInput, Alert } from 'react-native';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { ArrowLeft, Check, CheckSquare, Square, X, Plus, UtensilsCrossed } from 'lucide-react-native';
 
@@ -155,9 +155,19 @@ export const TrainPassengerScreen = () => {
 
       </ScrollView>
 
-      {/* Bottom Sticky Button */}
       <View style={styles.bottomBar}>
-        <TouchableOpacity style={styles.continueBtn} onPress={() => {}}>
+        <TouchableOpacity 
+          style={styles.continueBtn} 
+          onPress={() => {
+            if (selectedIds.length === 0) {
+              Alert.alert('Error', 'Please select at least one passenger');
+              return;
+            }
+            Alert.alert('Success', `Redirecting to payment for ${selectedIds.length} passenger(s)...`, [
+              { text: 'OK', onPress: () => navigation.navigate('Main') }
+            ]);
+          }}
+        >
           <Text style={styles.continueBtnText}>Continue to Payment</Text>
         </TouchableOpacity>
       </View>

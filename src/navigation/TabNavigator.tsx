@@ -7,6 +7,7 @@ import { useAuthStore } from '../store/useAuthStore';
 import { HomeScreen } from '../features/explore/HomeScreen';
 import { ProfileScreen } from '../features/profile/ProfileScreen';
 import { InfluencerFeedScreen } from '../features/influencer/InfluencerFeedScreen';
+import { UserDashboard } from '../features/dashboard/UserDashboard';
 
 // Skeletons for missing screens
 const MyTripsScreen = () => {
@@ -82,7 +83,7 @@ export const TabNavigator = () => {
       />
       <Tab.Screen 
         name="MyTrips" 
-        component={MyTripsScreen} 
+        component={UserDashboard} 
         options={{ 
           tabBarLabel: 'Adventures',
           tabBarIcon: ({ color, size, focused }) => (

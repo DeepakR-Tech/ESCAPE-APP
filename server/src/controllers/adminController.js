@@ -30,7 +30,7 @@ exports.approveGuide = async (req, res) => {
 // @access  Private/Admin
 exports.getUsers = async (req, res) => {
   try {
-    const users = await User.find();
+    const users = await User.find().populate('assignedGuide', 'name email');
 
     res.status(200).json({
       success: true,
@@ -96,6 +96,38 @@ exports.deleteTrip = async (req, res) => {
     const trip = await Trip.findByIdAndDelete(req.params.id);
     if (!trip) return res.status(404).json({ success: false, error: 'Trip not found' });
     res.status(200).json({ success: true, data: {} });
+  } catch (err) {
+    res.status(400).json({ success: false, error: err.message });
+  }
+};
+
+// @desc    Assign a guide to a customer
+// @route   PUT /api/admin/users/:id/assign-guide
+// @access  Private/Admin
+exports.assignGuideToCustomer = async (req, res) => {
+  try {
+    const { guideId } = req.body;
+    
+    // Check if guide exists and is actually a guide
+    const guide = await User.findById(guideId);
+    if (!guide || guide.role !== 'GUIDE') {
+      return res.status(400).json({ success: false, error: 'Invalid guide selected' });
+    }
+
+    const customer = await User.findByIdAndUpdate(
+      req.params.id,
+      { assignedGuide: guideId },
+      { new: true, runValidators: true }
+    ).populate('assignedGuide', 'name email');
+
+    if (!customer) {
+      return res.status(404).json({ success: false, error: 'Customer not found' });
+    }
+
+    res.status(200).json({
+      success: true,
+      data: customer,
+    });
   } catch (err) {
     res.status(400).json({ success: false, error: err.message });
   }

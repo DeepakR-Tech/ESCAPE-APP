@@ -149,11 +149,18 @@ export const BookingDetailsScreen = () => {
       const payload = {
         ...contactData,
         fullName: travelers[0].fullName,
-        travelers: travelers
+        travelers: travelers,
+        tripDetails: {
+          title: trip?.title,
+          description: trip?.description || trip?.desc || 'No description available.',
+          price: trip?.price,
+          location: trip?.location || trip?.country || 'Unknown',
+          imageUrl: trip?.imageUrl || trip?.image,
+        }
       };
 
       // Real API call
-      const response = await axios.post(`${API_URL}/trips/${trip._id}/book`, payload, {
+      const response = await axios.post(`${API_URL}/trips/${trip?._id || trip?.id}/book`, payload, {
         headers: { Authorization: `Bearer ${token}` }
       });
 
@@ -401,7 +408,7 @@ export const BookingDetailsScreen = () => {
                   style={styles.doneBtn} 
                   onPress={() => {
                     setShowPayment(false);
-                    navigation.navigate('Main');
+                    navigation.navigate('Main', { screen: 'MyTrips' });
                   }}
                 >
                   <Text style={styles.doneBtnText}>View My Bookings</Text>

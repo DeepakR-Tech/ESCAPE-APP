@@ -1,8 +1,31 @@
 import { create } from 'zustand';
 import axios from 'axios';
+import { Platform, NativeModules } from 'react-native';
 
-// Updated IP address to match current network
-export const API_URL = 'http://10.43.217.91:5000/api';
+// Dynamically set API URL based on platform
+const getApiUrl = () => {
+  if (Platform.OS === 'web') {
+    return 'http://localhost:5000/api';
+  }
+  
+  try {
+    const scriptURL = NativeModules.SourceCode?.scriptURL;
+    if (scriptURL) {
+      const address = scriptURL.split('://')[1].split('/')[0];
+      const host = address.split(':')[0];
+      if (host) {
+        return `http://${host}:5000/api`;
+      }
+    }
+  } catch (e) {
+    console.warn("Could not determine developer IP: ", e);
+  }
+  
+  // Using the computer's local IP address so physical devices can connect
+  return 'http://10.53.22.91:5000/api';
+};
+
+export const API_URL = getApiUrl();
 
 interface User {
   id: string;

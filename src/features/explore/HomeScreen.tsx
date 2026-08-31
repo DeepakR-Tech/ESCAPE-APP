@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, ScrollView, Image, TouchableOpacity, TextInput, StyleSheet, Dimensions } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Search, MapPin, Bell, Star, Heart, ArrowRight, Sparkles, Zap, Users, Camera } from 'lucide-react-native';
 import { useNavigation } from '@react-navigation/native';
@@ -115,6 +116,7 @@ export const HomeScreen: React.FC = () => {
                   if (cat.title === 'Hotels') navigation.navigate('Hotels');
                   if (cat.title === 'Flights') navigation.navigate('FlightBooking');
                   if (cat.title === 'Trains') navigation.navigate('TrainSearch');
+                  if (cat.title === 'Buses') navigation.navigate('BusBooking');
                   if (cat.title === 'Adventures' || cat.title === 'Experiences') navigation.navigate('InfluencerFeed');
                 }}
               >
@@ -138,7 +140,7 @@ export const HomeScreen: React.FC = () => {
                 onPress={() => navigation.navigate('TripDetail', { trip: item })}
               >
                 <Image source={{ uri: item.image }} style={styles.featuredImage} />
-                <View style={styles.featuredOverlay}>
+                <LinearGradient colors={['rgba(0,0,0,0.1)', 'rgba(0,0,0,0.9)']} style={styles.featuredOverlay}>
                   <View style={styles.featuredTopRow}>
                     <View style={styles.tagBadge}>
                       <Text style={styles.tagText}>{item.tag}</Text>
@@ -158,7 +160,7 @@ export const HomeScreen: React.FC = () => {
                     </View>
                     <Text style={styles.featuredPrice}>₹{item.price.toLocaleString()}<Text style={styles.perPerson}> /person</Text></Text>
                   </View>
-                </View>
+                </LinearGradient>
               </TouchableOpacity>
             ))}
           </ScrollView>
@@ -175,10 +177,10 @@ export const HomeScreen: React.FC = () => {
                 onPress={() => navigation.navigate('TripDetail', { trip: mood })}
               >
                 <Image source={{ uri: mood.image }} style={styles.moodImage} />
-                <View style={[styles.moodOverlay, { backgroundColor: 'rgba(0,0,0,0.2)' }]}>
+                <LinearGradient colors={['transparent', 'rgba(0,0,0,0.7)']} style={styles.moodOverlay}>
                   <Text style={styles.moodEmoji}>{mood.emoji}</Text>
                   <Text style={styles.moodText}>{mood.mood}</Text>
-                </View>
+                </LinearGradient>
               </TouchableOpacity>
             ))}
           </ScrollView>
@@ -220,7 +222,7 @@ export const HomeScreen: React.FC = () => {
             {LUXURY.map((item) => (
               <TouchableOpacity key={item.id} style={styles.luxuryCard}>
                 <Image source={{ uri: item.image }} style={styles.luxuryImage} />
-                <View style={styles.luxuryOverlay}>
+                <LinearGradient colors={['transparent', 'rgba(0,0,0,0.8)']} style={styles.luxuryOverlay}>
                   <View style={styles.luxuryBadge}>
                     <Text style={styles.luxuryBadgeText}>{item.badge}</Text>
                   </View>
@@ -228,7 +230,7 @@ export const HomeScreen: React.FC = () => {
                     <Text style={styles.luxuryTitle}>{item.title}</Text>
                     <Text style={styles.luxuryLocation}>{item.location}</Text>
                   </View>
-                </View>
+                </LinearGradient>
               </TouchableOpacity>
             ))}
           </ScrollView>
@@ -240,13 +242,13 @@ export const HomeScreen: React.FC = () => {
             source={{ uri: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&q=80&w=1000' }} 
             style={styles.promoImage} 
           />
-          <View style={styles.promoOverlayContent}>
+          <LinearGradient colors={['#F59E0B99', '#D97706']} style={styles.promoOverlayContent}>
             <Text style={styles.promoTag}>SUMMER SALE</Text>
             <Text style={styles.promoTitle}>Unlock 25% Off{'\n'}Your First Escape</Text>
             <TouchableOpacity style={styles.promoBtn}>
               <Text style={styles.promoBtnText}>Claim Offer</Text>
             </TouchableOpacity>
-          </View>
+          </LinearGradient>
         </View>
 
         {/* 10. Influencer Picks */}
@@ -366,7 +368,7 @@ const styles = StyleSheet.create({
   // Featured
   featuredCard: { width: 280, height: 380, borderRadius: 32, overflow: 'hidden', marginRight: 16, backgroundColor: '#F3F4F6' },
   featuredImage: { width: '100%', height: '100%', position: 'absolute' },
-  featuredOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.25)', padding: 20, justifyContent: 'space-between' },
+  featuredOverlay: { flex: 1, padding: 20, justifyContent: 'space-between' },
   featuredTopRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   tagBadge: { backgroundColor: 'rgba(255,255,255,0.9)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12 },
   tagText: { fontSize: 12, fontWeight: 'bold', color: '#111827' },
@@ -402,7 +404,7 @@ const styles = StyleSheet.create({
   // Luxury
   luxuryCard: { width: 320, height: 200, borderRadius: 28, overflow: 'hidden', marginRight: 16 },
   luxuryImage: { width: '100%', height: '100%', position: 'absolute' },
-  luxuryOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.2)', padding: 24, justifyContent: 'space-between' },
+  luxuryOverlay: { flex: 1, padding: 24, justifyContent: 'space-between' },
   luxuryBadge: { backgroundColor: '#FBBF24', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12, alignSelf: 'flex-start' },
   luxuryBadgeText: { fontSize: 11, fontWeight: 'bold', color: '#78350F' },
   luxuryTitle: { fontSize: 22, fontWeight: 'bold', color: 'white' },
@@ -411,7 +413,7 @@ const styles = StyleSheet.create({
   // Promo
   promoContainer: { marginHorizontal: 20, marginVertical: 16, height: 220, borderRadius: 32, overflow: 'hidden' },
   promoImage: { width: '100%', height: '100%', position: 'absolute' },
-  promoOverlayContent: { flex: 1, backgroundColor: 'rgba(0,0,0,0.3)', padding: 30, justifyContent: 'center' },
+  promoOverlayContent: { flex: 1, padding: 30, justifyContent: 'center' },
   promoTag: { color: '#FBBF24', fontSize: 12, fontWeight: '900', letterSpacing: 1.5, marginBottom: 12 },
   promoTitle: { color: 'white', fontSize: 24, fontWeight: 'bold', lineHeight: 32, marginBottom: 20 },
   promoBtn: { backgroundColor: 'white', paddingHorizontal: 24, paddingVertical: 12, borderRadius: 16, alignSelf: 'flex-start' },

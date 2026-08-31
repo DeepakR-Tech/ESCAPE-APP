@@ -1,5 +1,6 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
+import { LinearGradient } from 'expo-linear-gradient';
 import { TabNavigator } from './TabNavigator';
 import { FlightBookingScreen } from '../features/booking/FlightBookingScreen';
 import { GamificationScreen } from '../features/gamification/GamificationScreen';
@@ -11,6 +12,7 @@ import { HotelListScreen, HotelDetailScreen } from '../features/hotels/HotelScre
 import { TrainSearchScreen } from '../features/booking/TrainSearchScreen';
 import { TrainListScreen } from '../features/booking/TrainListScreen';
 import { TrainPassengerScreen } from '../features/booking/TrainPassengerScreen';
+import { BusBookingScreen } from '../features/booking/BusBookingScreen';
 
 import { useAuthStore } from '../store/useAuthStore';
 import { LoginScreen } from '../features/auth/LoginScreen';
@@ -26,23 +28,25 @@ import { Button } from '../components/Button';
 const OnboardingScreen = () => {
   const navigation = useNavigation<any>();
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.content}>
-        <View style={styles.logoContainer}>
-          <Text style={styles.logoText}>E</Text>
+    <LinearGradient colors={['#0F172A', '#1E3A8A', '#2563EB']} style={styles.container}>
+      <SafeAreaView style={{ flex: 1 }}>
+        <View style={styles.content}>
+          <View style={[styles.logoContainer, { backgroundColor: 'rgba(255,255,255,0.1)' }]}>
+            <Text style={styles.logoText}>E</Text>
+          </View>
+          <Text style={[styles.title, { color: 'white' }]}>Escape the Ordinary</Text>
+          <Text style={[styles.subtitle, { color: 'rgba(255,255,255,0.8)' }]}>
+            Your ultimate premium travel companion for flights, hotels, and unique experiences.
+          </Text>
+          <TouchableOpacity 
+            style={[styles.button, { backgroundColor: 'white', shadowColor: 'white' }]}
+            onPress={() => navigation.navigate('Login')}
+          >
+            <Text style={[styles.buttonText, { color: '#2563EB' }]}>Get Started</Text>
+          </TouchableOpacity>
         </View>
-        <Text style={styles.title}>Escape the Ordinary</Text>
-        <Text style={styles.subtitle}>
-          Your ultimate premium travel companion for flights, hotels, and unique experiences.
-        </Text>
-        <TouchableOpacity 
-          style={styles.button}
-          onPress={() => navigation.navigate('Login')}
-        >
-          <Text style={styles.buttonText}>Get Started</Text>
-        </TouchableOpacity>
-      </View>
-    </SafeAreaView>
+      </SafeAreaView>
+    </LinearGradient>
   );
 };
 
@@ -151,6 +155,7 @@ export const RootNavigator = () => {
         <Stack.Screen name="TrainSearch" component={TrainSearchScreen} />
         <Stack.Screen name="TrainList" component={TrainListScreen} />
         <Stack.Screen name="TrainPassenger" component={TrainPassengerScreen} />
+        <Stack.Screen name="BusBooking" component={BusBookingScreen} />
         <Stack.Screen name="Gamification" component={GamificationScreen} />
         <Stack.Screen name="InfluencerFeed" component={InfluencerFeedScreen} />
         <Stack.Screen name="CreatorProfile" component={CreatorProfileScreen} />

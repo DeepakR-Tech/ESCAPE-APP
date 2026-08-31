@@ -40,6 +40,10 @@ const userSchema = new mongoose.Schema({
       return this.role !== 'GUIDE';
     },
   },
+  assignedGuide: {
+    type: mongoose.Schema.ObjectId,
+    ref: 'User',
+  },
   createdAt: {
     type: Date,
     default: Date.now,

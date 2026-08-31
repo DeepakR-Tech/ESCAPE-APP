@@ -317,7 +317,7 @@ export const FlightBookingScreen = () => {
                 <View style={styles.successIcon}><Check size={40} color="white" /></View>
                 <Text style={styles.successTitle}>Ticket Booked!</Text>
                 <Text style={styles.successSub}>E-Ticket sent to your email.</Text>
-                <TouchableOpacity style={styles.doneBtn} onPress={() => { setShowPayment(false); navigation.navigate('Main'); }}>
+                <TouchableOpacity style={styles.doneBtn} onPress={() => { setShowPayment(false); navigation.navigate('Main', { screen: 'MyTrips' }); }}>
                   <Text style={styles.doneBtnText}>Back to Home</Text>
                 </TouchableOpacity>
               </View>

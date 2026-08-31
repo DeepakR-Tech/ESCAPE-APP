@@ -1,6 +1,7 @@
 const jwt = require('jsonwebtoken');
 const axios = require('axios');
 const User = require('../models/User');
+const Booking = require('../models/Booking');
 
 const sendSms = async (phoneNumber, otp) => {
   const apiKey = process.env.FAST2SMS_API_KEY;
@@ -199,9 +200,22 @@ const sendTokenResponse = (user, statusCode, res) => {
 // @route   GET /api/auth/me
 // @access  Private
 exports.getMe = async (req, res) => {
-  const user = await User.findById(req.user.id);
-  res.status(200).json({
-    success: true,
-    data: user,
-  });
+  try {
+    const user = await User.findById(req.user.id);
+    if (!user) {
+      return res.status(404).json({ success: false, error: 'User not found' });
+    }
+
+    const bookings = await Booking.find({ user: req.user.id }).populate('trip');
+    
+    const userData = user.toObject();
+    userData.bookings = bookings;
+
+    res.status(200).json({
+      success: true,
+      data: userData,
+    });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
 };

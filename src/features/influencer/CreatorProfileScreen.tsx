@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, ScrollView, Image, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, Image, TouchableOpacity, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ChevronLeft, Share2, Globe, MapPin, Star, Calendar } from 'lucide-react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
@@ -65,7 +65,7 @@ export const CreatorProfileScreen = () => {
           </View>
 
           <View className="mt-8 flex-row w-full space-x-3">
-            <Button title="Follow" onPress={() => {}} className="flex-1" />
+            <Button title="Follow" onPress={() => Alert.alert('Success', 'You are now following ' + creator.name)} className="flex-1" />
             <TouchableOpacity className="w-12 h-12 border border-gray-200 rounded-xl items-center justify-center">
               <Globe size={20} color={COLORS.primary} />
             </TouchableOpacity>

@@ -5,7 +5,8 @@ const {
   getAllTrips, 
   updateTripRate, 
   addTripPlace, 
-  deleteTrip 
+  deleteTrip,
+  assignGuideToCustomer
 } = require('../controllers/adminController');
 const { authenticateUser, authorizeRoles } = require('../middleware/auth');
 
@@ -17,6 +18,7 @@ router.use(authorizeRoles('ADMIN'));
 
 router.get('/users', getUsers);
 router.put('/approve-guide/:id', approveGuide);
+router.put('/users/:id/assign-guide', assignGuideToCustomer);
 
 // Trip management
 router.get('/trips', getAllTrips);
